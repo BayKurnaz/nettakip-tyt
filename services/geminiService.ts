@@ -9,14 +9,18 @@ let messageHistory: ChatCompletionMessageParam[] = []; // Konuşma geçmişini t
 
 // services/geminiService.ts
 // ...
+// services/geminiService.ts
+// ...
 export const initializeChat = async (examHistory: ExamResult[]) => {
-    // ARTIK process.env KULLANILIYOR
-    const apiKey = process.env.GROQ_API_KEY; 
+    // ARTIK VITE ÖN EKİ KULLANIYORUZ
+    const apiKey = import.meta.env.VITE_GROQ_API_KEY; 
 
-    // Hata kontrolünü de buna göre güncelleyelim:
+    // Hata kontrolünü de buna göre bırakabiliriz:
     if (!apiKey) {
         throw new Error("API Key eksik! Lütfen Vercel Çevre Değişkenlerini kontrol edin.");
     }
+
+    // ... (geri kalanı aynı)
 
     // ... (geri kalanı aynı)
 
